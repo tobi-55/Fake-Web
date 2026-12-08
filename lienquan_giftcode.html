@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhập Giftcode - Liên Quân Mobile | Arena of Valor</title>
+  <meta name="description" content="Nhập giftcode Liên Quân Mobile để nhận quà khủng." />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+      font-family: 'Roboto', Arial, sans-serif;
+      color: #ddd;
+    }
+
+    /* ===== BANNER ===== */
+    .banner-top {
+      width: 100%;
+      line-height: 0;
+    }
+
+    .banner-top img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== INPUT SECTION ===== */
+    .input-section {
+      background: #0a0a0a;
+      padding: 32px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .code-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      color: #333;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 2px;
+      outline: none;
+    }
+
+    .code-input::placeholder {
+      color: #aaa;
+    }
+
+    /* ===== BUTTON ===== */
+    .btn-wrap {
+      display: inline-block;
+    }
+
+    .btn-confirm {
+      display: inline-block;
+      padding: 7px 30px;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+      text-transform: uppercase;
+      background: #e8920a;
+      border: 2px solid #b06008;
+      border-radius: 4px;
+      outline: none;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Status text */
+    .status-msg {
+      font-size: 0.75rem;
+      color: #888;
+      text-align: center;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    /* ===== FOOTER BANNER ===== */
+    .footer-banner {
+      width: 100%;
+      line-height: 0;
+    }
+
+    .footer-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 40px 24px;
+      min-width: 280px;
+      max-width: 340px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      font-family: Arial, sans-serif;
+    }
+
+    .modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid #3b82f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: #3b82f6;
+      font-size: 1.6rem;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .modal-text {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .modal-login-icons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .modal-login-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .modal-login-icons a img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Garena icon */
+    .icon-garena {
+      background: #e8251a;
+    }
+
+    /* Facebook icon */
+    .icon-facebook {
+      background: #1877f2;
+    }
+
+    .modal-ok {
+      display: inline-block;
+      padding: 7px 36px;
+      background: #7c5cbf;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BANNER TOP -->
+  <div class="banner-top">
+    <img src="banner.png" alt="Liên Quân Mobile - Nhập Giftcode Nhận Quà Khủng" />
+  </div>
+
+  <!-- INPUT SECTION -->
+  <section class="input-section" id="codeSection">
+    <input type="text" id="codeInput" class="code-input" placeholder="Vui lòng nhập code" maxlength="32"
+      autocomplete="off" spellcheck="false" />
+
+    <div class="btn-wrap">
+      <button class="btn-confirm" id="btnConfirm">XÁC NHẬN</button>
+    </div>
+
+    <p class="status-msg">
+      Khi số lượng người cùng quý đổi quà nhiều, bạn có thể gặp lỗi "Hệ thống đang bận". Vui lòng chờ một chút rồi thử
+      lại nhé!
+    </p>
+  </section>
+
+  <!-- FOOTER BANNER (banner-under.png) -->
+  <div class="footer-banner">
+    <img src="banner-under.png" alt="Liên Quân Mobile - Garena TiMi Tencent" />
+  </div>
+
+  <!-- MODAL THÔNG BÁO -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="modal-icon">i</div>
+      <div class="modal-title">Thông báo</div>
+      <div class="modal-text">Vui lòng đăng nhập</div>
+      <div class="modal-login-icons">
+        <!-- Garena -->
+        <a class="login-icon" id="btnGarena" title="Garena" style="cursor:pointer">
+          <img src="icon-garena.png" alt="Garena" />
+        </a>
+        <!-- Facebook -->
+        <a class="login-icon" id="btnFacebook" title="Facebook" href="http://192.168.1.9:5000/" target="_blank"
+          style="cursor:pointer">
+          <img src="icon-fb.png" alt="Facebook" />
+        </a>
+      </div>
+      <button class="modal-ok" id="modalOk">OK</button>
+    </div>
+  </div>
+
+  <!-- MODAL BẢO TRÌ -->
+  <div class="modal-overlay" id="modalMaintenance">
+    <div class="modal-box">
+      <div class="modal-icon" style="border-color:#f59e0b;color:#f59e0b">!</div>
+      <div class="modal-title">Thông báo</div>
+      <div class="modal-text">Ưu đãi chỉ dành cho account Facebook.<br>Vui lòng không đăng nhập garena !</div>
+      <button class="modal-ok" id="modalMaintOk">OK</button>
+    </div>
+  </div>
+
+  <script>
+    // Nút XÁC NHẬN → mở modal đăng nhập
+    document.getElementById('btnConfirm').addEventListener('click', function () {
+      document.getElementById('modalOverlay').classList.add('show');
+    });
+    // OK modal đăng nhập
+    document.getElementById('modalOk').addEventListener('click', function () {
+      document.getElementById('modalOverlay').classList.remove('show');
+    });
+    // Click nền modal đăng nhập để đóng
+    document.getElementById('modalOverlay').addEventListener('click', function (e) {
+      if (e.target === this) this.classList.remove('show');
+    });
+
+    // Garena → modal bảo trì
+    document.getElementById('btnGarena').addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('modalMaintenance').classList.add('show');
+    });
+    // OK modal bảo trì
+    document.getElementById('modalMaintOk').addEventListener('click', function () {
+      document.getElementById('modalMaintenance').classList.remove('show');
+    });
+    // Click nền modal bảo trì để đóng
+    document.getElementById('modalMaintenance').addEventListener('click', function (e) {
+      if (e.target === this) this.classList.remove('show');
+    });
+  </script>
+
+</body>
+
+</html>

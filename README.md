@@ -1,0 +1,1 @@
+Phục vụ đồ án học tập = Không sử dung cho mục đích khác
